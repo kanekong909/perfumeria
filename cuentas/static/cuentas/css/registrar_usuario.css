@@ -1,0 +1,66 @@
+.register-box {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    background-color: rgb(230, 229, 229);
+}
+.register-box h2 {
+    margin-top: 15px;
+    font-family: var(--libertinus);
+    text-align: start;
+}
+
+.volver-lista {
+    background-color: rgb(29, 30, 30);
+    gap: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.volver-lista .btn-volver img  {
+    width: 20px;
+    transition: 0.3s ease-in-out;
+}
+a {
+    font-family: var(--poppins);
+    font-size: 13px;
+}
+.volver-lista .btn-volver img:hover {
+    transition: 0.3s ease-in-out;
+    transform: translateX(-10px);
+}
+/* Aplica solo al segundo botón */
+.volver-lista .btn-volver:nth-of-type(2) img {
+  transform: scaleX(-1); /* Voltea horizontalmente */
+}
+.volver-lista .btn-volver:nth-of-type(2) img:hover {
+    transform: translateX(15px);
+}
+
+
+/* Boton volver */
+.btn-volver {
+    margin: 7px 0;
+    padding: 5px 10px;
+    color: rgb(215, 213, 213);
+    /* border-bottom: 1px solid #212020; */
+    max-width: 220px;
+    text-decoration: none;
+    border-radius: 15px;
+}
+
+/* Boton registrar */
+.btn-register {
+    padding: 5px 10px;
+    background-color: rgb(29, 30, 30);
+    color: rgb(255, 255, 255);
+    border-radius: 15px;
+    width: 100%;
+    font-family: var(--poppins);
+}
+.btn-register:hover {
+    background-color: #0056b3;
+}

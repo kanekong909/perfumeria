@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Libertinus+Serif+Display&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quintessential&display=swap');
+
+:root {
+    --poppins: 'Poppins', sans-serif;
+    --libertinus: 'Libertinus Serif Display', serif;
+    --quintessential: 'Quintessential', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.row {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+.padding-general {
+    padding: 0 10px;
+}
+
+.mt-50 {
+    margin-top: 50px;
+}
+
+.padd {
+    padding: 10px 8px;
+}
+
+/* Fuentes */
+.libertinus {
+    font-family: var(--libertinus);
+}
+.poppins {
+    font-family: var(--poppins);
+}
+.quintessential {
+    font-family: var(--quintessential);
+}
+
+/* Background Image */
+.back-image {
+    width: 100%;
+    height: 400px;
+    margin-bottom: 30px; /* más espacio debajo */
+    position: relative;  /* aquí sí va relative */
+    overflow: hidden;    /* evita que se desborde */
+}
+.back-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* que se recorte bien */
+    display: block;
+}
+.back-image span {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: var(--quintessential);
+    text-align: center; /* por si el texto tiene varias líneas */
+}
+
+.product-card {
+    background-color: #111;
+    border: 1px solid #444;
+    border-radius: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4);
+}
+.product-card img {
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+
+/* Buttons */
+.btn-outline-gold {
+    color: #ffd700;
+    border-color: #ffd700;
+}
+.btn-outline-gold:hover {
+    background-color: #ffd700;
+    color: #111;
+}
+
+/* Texts */
+.text-gold {
+    color: #ffd700 !important;
+}
+.card-title {
+    font-size: 1rem;
+}
+
+
+/* CATEGORIAS */
+#cate {
+    padding: 0 10px;
+}
+.category-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.category-card img {
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Sección destacada Hombre / Mujer */
+.featured-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 200px; /* ajusta a gusto */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+.featured-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(70%);
+    transition: transform 0.3s ease;
+}
+.featured-card:hover img {
+    transform: scale(1.05);
+}
+.featured-card .overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.featured-card .overlay h3 {
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: var(--libertinus);
+}
+
+/* CARDS DE MARCAS */
+.brand-card {
+    background: linear-gradient(135deg, #f9f9f9, #eaeaea); /* gris claro elegante */
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.brand-card span {
+    font-family: var(--libertinus);
+    font-size: 1.2rem;
+    color: #333;
+}
+.brand-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    background: linear-gradient(135deg, #ffffff, #f0f0f0);
+}
+
+/* FOOTER */
+.footer {
+    background-color: #111;
+    color: #ddd;
+    font-family: var(--poppins);
+    margin-top: 50px;
+    border-top: 2px solid #444;
+}
+.footer-brand {
+    font-family: var(--quintessential);
+    font-size: 1.5rem;
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+.footer-link {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.footer-link:hover {
+    color: #ffd700;
+}
+.social-icons a {
+    color: #ccc;
+    margin-right: 12px;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+.social-icons a:hover {
+    color: #ffd700;
+}
+.copyright {
+    background-color: #0a0a0a;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+
+/* Para dispositivos móviles */
+@media (max-width: 576px) {
+    .back-image {
+        height: 270px; /* Menor altura en móviles */
+    }
+    .back-image span {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        padding: 20px 10px;
+        min-height: 100px;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+    
+    .card-title {
+        font-size: 1rem;
+    }
+}
+
+

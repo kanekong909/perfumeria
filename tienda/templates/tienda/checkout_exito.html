@@ -1,0 +1,14 @@
+{% extends "tienda/base.html" %}
+{% load precio_filters %}
+
+{% block title %}Compra exitosa{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2 class="text-gold">✅ Compra realizada con éxito</h2>
+    <p>Gracias, {{ venta.cliente }}. Tu pedido #{{ venta.id }} ha sido registrado.</p>
+    <p>Total pagado: <strong>{{ venta.total|formato_cop }}</strong></p>
+
+    <a href="{% url 'tienda_index' %}" class="btn btn-warning mt-3">Volver a la tienda</a>
+</div>
+{% endblock %}

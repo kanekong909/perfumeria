@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Libertinus+Serif+Display&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --poppins: 'Poppins', sans-serif;
+    --libertinus: 'Libertinus Serif Display', serif;
+}
+
+/* Fuentes */
+.libertinus {
+    font-family: var(--libertinus);
+}
+.poppins {
+    font-family: var(--poppins);
+}
+
+/* Colores */
+.text-gold { color: #d4af37; }
+.btn-gold {
+    background-color: #d4af37;
+    border: none;
+    color: #111;
+    font-weight: bold;
+}
+.btn-gold:hover {
+    background-color: #b8912f;
+    color: #fff;
+}
+.btn-outline-gold {
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    background: transparent;
+}
+.btn-outline-gold:hover {
+    background: #d4af37;
+    color: #111;
+}
+
+/* Registro */
+.register-container {
+    min-height: 80vh;
+}
+.register-card {
+    max-width: 420px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    background: #111;
+    color: #fff;
+}
+form input {
+    border-radius: 8px !important;
+    border: 1px solid #444 !important;
+    background-color: #222 !important;
+    color: #fff !important;
+}
+form input:focus {
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.6) !important;
+}

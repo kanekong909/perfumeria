@@ -1,0 +1,23 @@
+{% extends "tienda/base.html" %}
+{% load static %}
+{% load precio_filters %}
+{% load tienda_extras %}
+
+{% block title %}Tu carrito{% endblock %}
+
+{% block content %}
+<div class="container mt-4" id="carrito-page">
+    <h2 class="cormorant fw-bold mb-4 text-gold">🛒 Tu carrito</h2>
+
+    {% if productos %}
+        <div id="carrito-content">
+            {% include "tienda/carrito_items.html" %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-bag-x fs-1 text-muted"></i>
+            <p class="text-muted mt-3">Tu carrito está vacío.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,188 @@
+{% extends "clientes/base_auth.html" %}
+{% load static %}
+
+{% load form_tags %}
+
+{% block extra_head %}
+<link rel="stylesheet" type="text/css" href="{% static 'clientes/css/login.css' %}">
+{% endblock %}
+
+{% block title %}Login Cliente{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="card-header">
+            <div class="welcome-icon">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h1 class="card-title">Bienvenido</h1>
+            <p class="card-subtitle">Inicia sesión en tu cuenta</p>
+        </div>
+        
+        <div class="card-body">
+            <form method="post" novalidate id="loginForm">
+                {% csrf_token %}
+
+                <!-- Mostrar errores generales del formulario -->
+                {% if form.non_field_errors %}
+                    <div class="error-message mb-3">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        {{ form.non_field_errors|join:", " }}
+                    </div>
+                {% endif %}
+
+                 <!-- Username -->
+                <div class="form-group mb-3">
+                    {{ form.username.label_tag }}
+                    {{ form.username }}
+                    {% for error in form.username.errors %}
+                        <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <!-- Password -->
+                <div class="form-group mb-3">
+                    {{ form.password.label_tag }}
+                    {{ form.password }}
+                    {% for error in form.password.errors %}
+                        <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+
+                <!-- Remember me -->
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" name="remember" value="1">
+                    <label for="remember">Recordarme</label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-login" id="loginBtn">
+                    <i class="fas fa-spinner loading-spinner" id="loadingSpinner"></i>
+                    <i class="fas fa-sign-in-alt me-2"></i>
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <!-- Forgot password link -->
+            <div class="forgot-password">
+                <a href="#" onclick="showForgotPassword()">
+                    <i class="fas fa-key me-1"></i>
+                    ¿Olvidaste tu contraseña?
+                </a>
+            </div>
+
+            <!-- Register link -->
+            <div class="register-link">
+                <p>
+                    ¿No tienes cuenta?
+                    <a href="{% url 'registro_cliente' %}">
+                        <i class="fas fa-user-plus me-1"></i>Regístrate aquí
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle password visibility
+    function togglePassword(fieldId) {
+        const field = document.getElementById(fieldId);
+        const eyeIcon = document.getElementById('eye-' + fieldId);
+        
+        if (field.type === 'password') {
+            field.type = 'text';
+            eyeIcon.classList.remove('fa-eye');
+            eyeIcon.classList.add('fa-eye-slash');
+        } else {
+            field.type = 'password';
+            eyeIcon.classList.remove('fa-eye-slash');
+            eyeIcon.classList.add('fa-eye');
+        }
+    }
+
+    // Form submission with loading state
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        const loginBtn = document.getElementById('loginBtn');
+        const spinner = document.getElementById('loadingSpinner');
+        const icon = loginBtn.querySelector('.fa-sign-in-alt');
+        
+        // Show loading state
+        spinner.style.display = 'inline-block';
+        icon.style.display = 'none';
+        loginBtn.innerHTML = '<i class="fas fa-spinner loading-spinner"></i>Iniciando sesión...';
+        loginBtn.disabled = true;
+        
+        // Simulate some delay for better UX (remove in production)
+        setTimeout(() => {
+            // The form will submit naturally
+        }, 500);
+    });
+
+    // Real-time validation feedback
+    document.querySelectorAll('.form-control').forEach(function(input) {
+        input.addEventListener('input', function() {
+            // Remove error styling when user starts typing
+            const errorMsg = this.parentNode.querySelector('.error-message');
+            if (errorMsg) {
+                errorMsg.style.opacity = '0.5';
+            }
+        });
+        
+        input.addEventListener('blur', function() {
+            if (this.value.trim() !== '') {
+                this.style.borderColor = '#28a745';
+            }
+        });
+        
+        input.addEventListener('focus', function() {
+            this.style.borderColor = 'var(--gold)';
+            const errorMsg = this.parentNode.querySelector('.error-message');
+            if (errorMsg) {
+                errorMsg.style.opacity = '1';
+            }
+        });
+    });
+
+    // Forgot password modal/alert
+    function showForgotPassword() {
+        alert('Funcionalidad de recuperación de contraseña próximamente.\n\nContacta al administrador para restablecer tu contraseña.');
+    }
+
+    // Remember me functionality
+    const rememberCheckbox = document.getElementById('remember');
+    if (rememberCheckbox) {
+        // Load remembered state
+        if (localStorage.getItem('rememberLogin') === 'true') {
+            rememberCheckbox.checked = true;
+        }
+        
+        rememberCheckbox.addEventListener('change', function() {
+            localStorage.setItem('rememberLogin', this.checked.toString());
+        });
+    }
+
+    // Auto-focus first empty field
+    window.addEventListener('load', function() {
+        const firstInput = document.querySelector('.form-control');
+        if (firstInput && !firstInput.value) {
+            firstInput.focus();
+        }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        // Enter key submits form
+        if (e.key === 'Enter' && e.target.classList.contains('form-control')) {
+            document.getElementById('loginForm').submit();
+        }
+    });
+</script>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+{% endblock %}

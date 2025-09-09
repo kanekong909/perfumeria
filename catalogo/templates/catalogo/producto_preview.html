@@ -1,0 +1,173 @@
+{% extends "cuentas/base.html" %}
+
+<!-- Filtro conversion a COP -->
+{% load precio_filters %} 
+
+<!-- Filtro si o no -->
+{% load boolean_filters %}
+
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'catalogo/css/producto_preview.css' %}">
+<link rel="stylesheet" href="{% static 'cuentas/css/base.css' %}">
+{% endblock %}
+
+{% block title %}{{ producto.nombre }}{% endblock %}
+
+{% block content %}
+<a class="volver-dashboard" href="{% url 'admin_dashboard' %}">← Volver al dashboard</a>
+<a class="app-btn" href="{% url 'lista_productos' %}">Ver Productos</a>
+
+<div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <div class="row">
+      <div class="col-md-6">
+        <img src="{{ producto.imagen_principal.url }}" class="img-fluid rounded" alt="{{ producto.nombre }}">
+      </div>
+      <div class="col-md-6">
+        <h2>{{ producto.nombre }}</h2>
+        <p class="text-muted"><strong>SKU:</strong> {{ producto.sku }}</p>
+        <p><strong>Precio:</strong> {{ producto.precio|formato_cop }}</p>
+        <p class="text-muted fst-italic">{{ producto.descripcion }}</p>
+        <p>
+          <strong>Categorias: </strong>
+            {% for cat in producto.categorias.all %}
+                <span class="badge badge-{{ cat.nombre|lower }}">{{ cat.nombre }}</span>
+            {% empty %}
+                <span class="text-muted">Sin categorías</span>
+            {% endfor %}
+        </p>
+        <p><strong>Stock:</strong> {{ producto.stock }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Contenedor de Galería -->
+<h4 style="font-family: var(--poppins);">Galería de imágenes</h4>
+<div class="container mt-4" id="galeria">
+  {% if producto.imagenes.all %}
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      {% for img in producto.imagenes.all %}
+        <div class="gallery-card shadow-sm rounded">
+          <img src="{{ img.imagen.url }}" class="img-fluid rounded gallery-thumb" 
+               alt="Imagen de {{ producto.nombre }}"
+               data-bs-toggle="modal" data-bs-target="#galleryModal"
+               data-bs-img="{{ img.imagen.url }}">
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No hay imágenes en la galería.</p>
+  {% endif %}
+</div>
+
+<!-- Contenedor de Especificaciones Técnicas -->
+<div class="specs-card">
+  <h4>Especificaciones Técnicas</h4>
+  <ul class="specs-list">
+    <li><strong>Género:</strong> <span>{{ producto.genero|default:"-" }}</span></li>
+    <li><strong>Tipo de Perfume:</strong> <span>{{ producto.tipo_perfume|default:"-" }}</span></li>
+    <li><strong>Recargable:</strong> <span>{{ producto.recargable|booleano_si_no }}</span></li>
+    <li><strong>Cuidado del Producto:</strong> <span>{{ producto.cuidado_producto|default:"-" }}</span></li>
+    <li><strong>Dermatológico:</strong> <span>{{ producto.dermatologico|booleano_si_no }}</span></li>
+    <li><strong>Recomendaciones de Uso:</strong> <span>{{ producto.recomendaciones_uso|default:"-" }}</span></li>
+    <li><strong>País de Origen:</strong> <span>{{ producto.pais_origen|default:"-" }}</span></li>
+  </ul>
+</div>
+
+<!-- Productos relaciondos -->
+<div class="related-products mt-5">
+  <h4 class="mt-5">Productos Relacionados</h4>
+
+  {% if relacionados %}
+  <div id="relacionadosCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      {% for rel in relacionados %}
+        {% if forloop.counter0|divisibleby:4 %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <div class="row justify-content-center">
+        {% endif %}
+
+          <!-- Cards -->
+          <div class="col-md-3">
+            <div class="card h-100 text-center shadow-sm position-relative">
+              <!-- Badges -->
+              {% if rel.es_nuevo %}
+                <span class="badge bg-success position-absolute top-0 start-0 m-2">Nuevo</span>
+              {% endif %}
+
+              {% if rel.en_oferta %}
+                <span class="badge bg-danger position-absolute top-0 end-0 m-2">Oferta</span>
+              {% endif %}
+
+              {% if rel.poco_stock %}
+                <span class="badge bg-warning text-dark position-absolute bottom-0 start-50 translate-middle-x mb-2">
+                  ¡Últimas unidades!
+                </span>
+              {% endif %}
+
+              <!-- Imagen -->
+              <img src="{{ rel.imagen_principal.url }}" class="card-img-top" alt="{{ rel.nombre }}">
+
+              <!-- Cuerpo -->
+              <div class="card-body">
+                <h6 class="card-title">{{ rel.nombre }}</h6>
+                <p class="text-muted consolas" style="font-weight: bold;">{{ rel.precio|formato_cop }}</p>
+                <a href="{% url 'producto_vista_previa' rel.pk %}" class="btn btn-sm btn-outline-primary">
+                  Ver más
+                </a>
+              </div>
+            </div>
+          </div>
+
+        {% if forloop.counter0|add:1|divisibleby:4 or forloop.last %}
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Controles personalizados -->
+    <button class="carousel-control-prev custom-control" type="button" data-bs-target="#relacionadosCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next custom-control" type="button" data-bs-target="#relacionadosCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+      <span class="visually-hidden">Siguiente</span>
+    </button>
+  </div>
+  {% else %}
+  <p class="text-muted">No hay productos relacionados.</p>
+  {% endif %}
+
+</div>
+
+<!-- Modal para Lightbox -->
+<div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-transparent border-0">
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
+      <img src="" id="galleryModalImg" class="img-fluid rounded mx-auto d-block" alt="Imagen ampliada">
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const modalImg = document.getElementById('galleryModalImg');
+  const thumbs = document.querySelectorAll('.gallery-thumb');
+
+  thumbs.forEach(thumb => {
+    thumb.addEventListener('click', function() {
+      const src = this.getAttribute('data-bs-img');
+      modalImg.src = src;
+    });
+  });
+});
+</script>
+{% endblock %}

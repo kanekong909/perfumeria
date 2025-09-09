@@ -1,0 +1,110 @@
+{% extends "cuentas/base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" type="text/css" href="{% static 'cuentas/css/admin_dashboard.css' %}">
+{% endblock %}
+
+{% block title %}Dashboard Administrador{% endblock %}
+
+{% block content %}
+<div class="first-content">
+    <h2>Bienvenido al Dashboard de Administrador</h2>
+
+    <!-- Bloque de KPIs -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <h4>Productos Activos</h4>
+            <p>{{ total_productos }}</p>
+        </div>
+       <div class="kpi-card warning">
+            <h4>Stock Bajo</h4>
+            <p 
+            data-bs-toggle="tooltip" 
+            data-bs-html="true"
+            title="
+            {% for p in productos_stock_bajo %}
+                {{ p.nombre }} ({{ p.stock }} unidades)<br>
+            {% empty %}
+                No hay productos con stock bajo
+            {% endfor %}
+            ">
+            {{ stock_bajo }}
+            </p>
+        </div>
+
+        <div class="kpi-card success">
+            <h4>Ventas Totales</h4>
+            <p>${{ ventas_totales }}</p>
+        </div>
+        <div class="kpi-card info">
+            <h4>Usuarios Registrados</h4>
+            <p>{{ total_usuarios }}</p>
+        </div>
+    </div>
+
+    <!-- Últimos productos -->
+    <h3 style="margin-top: 2rem;">Últimos Productos Agregados</h3>
+    <ul class="last-products">
+        {% for p in ultimos_productos %}
+            <li>
+                <strong class="libertinus">{{ p.nombre }}</strong> <span class="date">{{ p.stock }}</span>
+            </li>
+        {% empty %}
+            <li>No hay productos recientes.</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Opciones de gestión -->
+    <h3 style="margin-top: 2rem;">Opciones disponibles:</h3>
+
+    <div class="options-grid">
+        <!-- Usuarios -->
+        <div class="option-card">
+            <div class="icon-circle users">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <h4>Usuarios</h4>
+            <div class="actions">
+                <a class="app-btn" href="{% url 'registrar_usuario' %}">+ Crear</a>
+                <a class="app-btn secondary" href="{% url 'listar_usuarios' %}">👀 Ver</a>
+            </div>
+        </div>
+
+        <!-- Productos -->
+        <div class="option-card">
+            <div class="icon-circle products">
+                <i class="bi bi-box-seam"></i>
+            </div>
+            <h4>Productos</h4>
+            <div class="actions">
+                <a class="app-btn" href="{% url 'crear_producto' %}">+ Crear</a>
+                <a class="app-btn secondary" href="{% url 'lista_productos' %}">👀 Ver</a>
+            </div>
+        </div>
+
+        <!-- Categorías -->
+        <div class="option-card">
+            <div class="icon-circle categories">
+                <i class="bi bi-tags-fill"></i>
+            </div>
+            <h4>Categorías</h4>
+            <div class="actions">
+                <a class="app-btn secondary" href="{% url 'lista_categorias' %}">👀 Ver</a>
+            </div>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<!-- Tooltip ver productos bajo stock -->
+<script>
+  var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+  var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl)
+  })
+</script>
+
+{% endblock %}

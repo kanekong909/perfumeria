@@ -1,0 +1,227 @@
+{% extends "cuentas/base.html" %}
+
+<!-- Filtro conversion a COP -->
+{% load precio_filters %}
+{% load custom_tags %}
+{% load tz %}
+
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'cuentas/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'catalogo/css/lista_productos.css' %}">
+{% endblock %}
+
+{% block title %}Lista de Productos{% endblock %}
+
+{% block content %}
+<a class="volver-dashboard" href="{% url 'admin_dashboard' %}">← Volver al dashboard</a>
+
+<div class="container">
+    <h2>Lista de Productos</h2>
+    <a href="{% url 'crear_producto' %}" class="btn btn-primary">+ Crear Producto</a>
+
+    <!-- Deslizador rango de precios -->
+    <form method="get" id="filtro-precio-form" class="mb-4">
+        <label><strong>Filtrar por precio</strong></label>
+        <div id="slider-precio" class="my-3"></div>
+
+        <div class="d-flex justify-content-between">
+            <input type="number" id="precio-min" name="min_price" class="form-control w-25"
+                value="{{ request.GET.min_price|default:precio_min }}" readonly>
+
+            <input type="number" id="precio-max" name="max_price" class="form-control w-25"
+                value="{{ request.GET.max_price|default:precio_max }}" readonly>
+        </div>
+
+        <div class="mt-3 d-flex gap-2">
+            <button type="submit" class="app-btn-black">Aplicar</button>
+            <a href="{% url 'lista_productos' %}" class="app-btn">Borrar filtros</a>
+        </div>
+    </form>
+
+    <!-- Buscador -->
+    <div class="mb-3 mt-4">
+        <h3>Buscar</h3>
+        <input type="text" id="searchInput" class="form-control"
+            placeholder="Buscar por nombre, SKU, categoría o marca..." value="{{ request.GET.search|default:'' }}">
+    </div>
+
+     <!-- 📌 Contenedor AJAX (tabla + paginación) -->
+    <div id="productos-list">
+       {% include "catalogo/partials/_tabla_productos.html" %}
+    </div>
+</div>
+
+<!-- Exportar Excel -->
+<div class="d-flex gap-2 container" id="exportar-excel">
+    <p class="text-export poppins">Exportar información</p>
+    <a id="exportExcelBtn" class="btn btn-info text-black" data-base="{% url 'exportar_productos_excel' %}"
+        href="{% url 'exportar_productos_excel' %}?{{ request.GET.urlencode }}">
+        <img src="{% static 'base/icons/chart.png' %}" alt="Exportar Excel">
+        Exportar Excel
+    </a>
+</div>
+
+<!-- Modal de confirmación (reutilizable) -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg rounded-4">
+            <div class="modal-header bg-danger text-white rounded-top-4">
+                <h5 class="modal-title" id="confirmDeleteModalLabel">⚠️ Confirmar desactivación</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p class="fs-5">¿Estás seguro de eliminar el producto
+                    <strong class="text-danger" id="delete-username"></strong>?
+                </p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <form id="deleteForm" method="post" action="">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<!-- Confirmar eliminacion -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var confirmDeleteModal = document.getElementById('confirmDeleteModal');
+        confirmDeleteModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            var nombre = button.getAttribute('data-username');
+            var deleteUrl = button.getAttribute('data-delete-url');
+
+            document.getElementById('delete-username').textContent = nombre;
+            document.getElementById('deleteForm').action = deleteUrl;
+        });
+    });
+</script>
+
+<!-- Buscador -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("searchInput");
+    const exportBtn = document.getElementById("exportExcelBtn");
+
+    function getTableRows() {
+        return document.querySelectorAll("table tbody tr");
+    }
+
+    function updateExportHref() {
+        const params = new URLSearchParams(window.location.search);
+        exportBtn.href = exportBtn.dataset.base + "?" + params.toString();
+    }
+
+    function setUrlSearchParam(query) {
+        const params = new URLSearchParams(window.location.search);
+        if (query) { params.set("search", query); }
+        else { params.delete("search"); }
+        const newUrl = window.location.pathname + "?" + params.toString();
+        window.history.replaceState({}, "", newUrl);
+        updateExportHref();
+    }
+
+    // Inicializa href al cargar
+    updateExportHref();
+
+    // 🔥 Escucha input
+    searchInput.addEventListener("input", function () {
+        const query = this.value.toLowerCase();
+
+        getTableRows().forEach(row => {
+            const nombre = row.cells[1]?.textContent.toLowerCase() || "";
+            const sku = row.cells[0]?.textContent.toLowerCase() || "";
+            const categoria = row.cells[4]?.textContent.toLowerCase() || "";
+            const marca = row.cells[6]?.textContent.toLowerCase() || "";
+
+            row.style.display =
+                (nombre.includes(query) || sku.includes(query) ||
+                    categoria.includes(query) || marca.includes(query))
+                    ? "" : "none";
+        });
+
+        setUrlSearchParam(query);
+    });
+
+    // 🔥 Cada vez que se cambia paginación por AJAX, reejecutamos el buscador
+    document.addEventListener("ajaxContentLoaded", function () {
+        const query = searchInput.value.toLowerCase();
+        if (query) {
+            searchInput.dispatchEvent(new Event("input"));
+        }
+    });
+});
+</script>
+
+<!-- Script del slider -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const slider = document.getElementById("slider-precio");
+        const minInput = document.getElementById("precio-min");
+        const maxInput = document.getElementById("precio-max");
+
+        const precioMin = parseInt("{{ precio_min }}") || 0;
+        const precioMax = parseInt("{{ precio_max }}") || 1000;
+
+        const startMin = parseInt("{{ request.GET.min_price|default:precio_min }}") || precioMin;
+        const startMax = parseInt("{{ request.GET.max_price|default:precio_max }}") || precioMax;
+
+        noUiSlider.create(slider, {
+            start: [startMin, startMax],
+            connect: true,
+            range: {
+                min: precioMin,
+                max: precioMax
+            },
+            step: 100, // puedes ajustar el salto
+            tooltips: [true, true],
+            format: {
+                to: value => Math.round(value),
+                from: value => Number(value)
+            }
+        });
+
+        slider.noUiSlider.on("update", function (values) {
+            minInput.value = values[0];
+            maxInput.value = values[1];
+        });
+    });
+</script>
+
+<!-- 📌 Script AJAX para la paginación -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const productosList = document.getElementById("productos-list");
+
+    // Delegación de eventos para links de paginación
+    document.addEventListener("click", function (e) {
+        if (e.target.closest(".pagination a")) {
+            e.preventDefault();
+            const url = e.target.closest("a").getAttribute("href");
+
+            fetch(url, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            })
+            .then(res => res.text())
+            .then(html => {
+                productosList.innerHTML = html;
+                window.history.pushState({}, "", url); // actualiza URL sin recargar
+            })
+            .catch(err => console.error(err));
+        }
+    });
+});
+</script>
+{% endblock %}

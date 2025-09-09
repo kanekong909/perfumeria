@@ -1,0 +1,14 @@
+.auth-body {
+    background: url("/static/base/images/fondo.jpg") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    backdrop-filter: blur(2px);
+}
+
+/* Card con transparencia */
+.register-card {
+    background: rgba(255, 255, 255, 0.9); /* blanco semi-transparente */
+    border-radius: 15px;
+    border: none;
+}

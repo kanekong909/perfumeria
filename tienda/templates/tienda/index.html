@@ -1,0 +1,145 @@
+{% extends "tienda/base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" type="text/css" href="{% static 'tienda/css/style.css' %}">
+{% endblock %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<!-- BANNER -->
+
+<div class="back-image">
+    <img src="{% static 'base/images/fragances.png' %}" alt="">
+    <span>COLECCION DE FRAGANCIAS LUJOSAS</span>
+</div>
+
+<!-- Sección por género -->
+<div class="row g-4 mb-5" id="gene">
+    <h2 class="text-black mt-4 poppins padding-general">Para ti</h2>
+    
+    {% if productos_hombre %}
+    <div class="col-12 col-md-4">
+        <a href="{% url 'productos_por_genero' 'Hombre' %}" class="text-decoration-none">
+            <div class="featured-card text-center">
+                <img src="{{ productos_hombre.0.imagen_principal.url }}" alt="Hombre">
+                <div class="overlay">
+                    <h3 class="text-white">Hombre</h3>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endif %}
+
+    {% if productos_unisex %}
+    <div class="col-12 col-md-4">
+        <a href="{% url 'productos_por_genero' 'Unisex' %}" class="text-decoration-none">
+            <div class="featured-card text-center">
+                <img src="{{ productos_unisex.0.imagen_principal.url }}" alt="Unisex">
+                <div class="overlay">
+                    <h3 class="text-white">Unisex</h3>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endif %}
+
+    {% if productos_mujer %}
+    <div class="col-12 col-md-4">
+        <a href="{% url 'productos_por_genero' 'Mujer' %}" class="text-decoration-none">
+            <div class="featured-card text-center">
+                <img src="{{ productos_mujer.0.imagen_principal.url }}" alt="Mujer">
+                <div class="overlay">
+                    <h3 class="text-white">Mujer</h3>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Categorias -->
+<div class="mt-50 " id="cate">
+    <h2 class="text-black poppins mb-4">Categorías</h2>
+    <div class="row g-4"> <!-- OJO: aquí sí va el row -->
+        {% for cat in categorias %}
+        <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+            <a href="{% url 'productos_por_categoria' cat.id %}" class="text-decoration-none">
+                <div class="card shadow-sm h-100 text-center category-card">
+                    {% if cat.imagen %}
+                        <img src="{{ cat.imagen.url }}" class="card-img-top" alt="{{ cat.nombre }}">
+                    {% else %}
+                        <img src="{% static 'base/images/no-image.png' %}" class="card-img-top" alt="Sin imagen">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title text-dark quintessential">{{ cat.nombre }}</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Marcas destacadas -->
+<h2 class="mt-5 poppins p-4">Marcas destacadas</h2>
+{% if marcas %}
+<div class="row g-4 bg-warning py-3">
+  {% for marca in marcas %}
+  <div class="col-12 col-sm-6">
+    <a href="{% url 'productos_por_marca' marca|slugify %}" class="text-decoration-none">
+        <div class="brand-card text-center shadow-sm p-4">
+            <span class="fw-bold">{{ marca }}</span>
+        </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No hay marcas registradas.</p>
+{% endif %}
+
+<!-- FOOTER -->
+<footer class="footer text-center text-lg-start">
+    <div class="container p-4">
+        <div class="row">
+            <!-- Logo / Nombre -->
+            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                <h5 class="footer-brand">Fragancias</h5>
+                <p class="small">
+                    Perfumes de lujo para cada ocasión.  
+                    Elegancia y exclusividad en cada fragancia.
+                </p>
+            </div>
+
+            <!-- Links -->
+            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                <h6 class="text-uppercase text-gold mb-3">Enlaces</h6>
+                <ul class="list-unstyled mb-0">
+                    <li><a href="{% url 'tienda_index' %}" class="footer-link">Inicio</a></li>
+                    <li><a href="#" class="footer-link">Categorías</a></li>
+                    <li><a href="#" class="footer-link">Ofertas</a></li>
+                    <li><a href="#" class="footer-link">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Redes sociales -->
+            <div class="col-lg-4 col-md-12 mb-4 mb-md-0">
+                <h6 class="text-uppercase text-gold mb-3">Síguenos</h6>
+                <div class="social-icons">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-center p-3 copyright">
+        © {{ now.year }} Fragancias | Todos los derechos reservados
+    </div>
+</footer>
+{% endblock %}

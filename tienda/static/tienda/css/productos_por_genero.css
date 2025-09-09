@@ -1,0 +1,87 @@
+/* ====== Título principal ====== */
+
+body {
+    margin-top: 5px;
+}
+
+.atras-inicio {
+    margin: 15px;
+    padding: 5px 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(26, 26, 26);
+    border-radius: 8px;
+    max-width: 90px;
+    text-decoration: none;
+    color: rgb(228, 225, 225);
+}
+.atras-inicio:hover {
+    transform: scale(.98);
+}
+.atras-inicio img {
+    width: 30px;
+}
+.atras-inicio img:hover {
+    transition: 0.3s ease-in-out;
+    transform: translateX(-10px);
+}
+
+h2.poppins {
+    font-weight: 600;
+    font-size: 2rem;
+    background: linear-gradient(to right, #d4af37, transparent);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    color: #000;
+    margin-bottom: 2rem;
+}
+
+/* ====== Cards de producto ====== */
+.product-card {
+    background: #111; /* fondo elegante oscuro */
+    border: 1px solid rgba(212, 175, 55, 0.25); /* borde dorado tenue */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card img {
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ====== Texto dentro de la card ====== */
+.product-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f1f1f1; /* texto claro */
+}
+.product-card .card-text {
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+/* ====== Botones ====== */
+.btn-outline-gold {
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    transition: all 0.2s ease;
+}
+.btn-outline-gold:hover {
+    background: #d4af37;
+    color: #111;
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.5);
+}
+.btn-secondary {
+    border-radius: 6px;
+    opacity: 0.8;
+}

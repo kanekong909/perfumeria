@@ -1,0 +1,20 @@
+{% extends "cuentas/base.html" %}
+{% load static %}
+
+{% block title %}Editar Imagen de Categoría{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Editar Imagen de {{ categoria.nombre }}</h2>
+
+    <div class="card shadow p-4">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-gold">Guardar</button>
+            <a href="{% url 'lista_categorias' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

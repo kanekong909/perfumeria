@@ -1,0 +1,49 @@
+{% extends "tienda/base.html" %}
+{% load static %}
+{% load precio_filters %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="cormorant fw-bold mb-4 text-gold">🛒 Finalizar compra</h2>
+
+    {% if productos %}
+        <div class="row">
+            <div class="col-md-8">
+                <h5 class="text-gold">Tus productos</h5>
+                {% include "tienda/carrito_items.html" %}
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 bg-dark rounded shadow-sm">
+                    <h5 class="text-gold">Resumen de pago</h5>
+                    <p>Total a pagar: <strong>{{ total|formato_cop }}</strong></p>
+                    
+                    <form method="POST" action="{% url 'procesar_pago' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label text-white">Nombre completo</label>
+                            <input type="text" class="form-control" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="direccion" class="form-label text-white">Dirección de envío</label>
+                            <input type="text" class="form-control" id="direccion" name="direccion" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="metodo_pago" class="form-label text-white">Método de pago</label>
+                            <select class="form-select" id="metodo_pago" name="metodo_pago" required>
+                                <option value="efectivo">Efectivo</option>
+                                <option value="tarjeta">Tarjeta</option>
+                                <option value="paypal">PayPal</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-warning fw-bold w-100">Pagar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p class="text-center text-muted py-5">Tu carrito está vacío.</p>
+    {% endif %}
+</div>
+{% endblock %}

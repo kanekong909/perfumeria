@@ -1,0 +1,119 @@
+{% extends "cuentas/base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<!-- 1) Bootstrap CSS primero -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- 2) Tu CSS personalizado después -->
+<link rel="stylesheet" type="text/css" href="{% static 'cuentas/css/registrar_usuario.css' %}">
+{% endblock %}
+
+{% block title %}Registrar Usuario{% endblock %}
+
+{% block content %}
+<div class="register-box">
+  <div class="volver-lista">
+    <a class="btn-volver" href="{% url 'admin_dashboard' %}">
+      <img src="{% static 'base/icons/arrow-white.png' %}" alt="Volver">
+      Volver al dashboard
+    </a>
+
+    <a class="btn-volver" href="{% url 'listar_usuarios' %}">
+      Ver Lista de Usuarios
+      <img src="{% static 'base/icons/arrow-white.png' %}" alt="Listar de Usuarios">
+    </a>
+  </div>
+   
+    <h2 class="text-center mb-4">Registrar Usuario</h2>
+
+    <form method="POST" class="needs-validation" novalidate>
+      {% csrf_token %}
+      <div class="mb-3">
+          {{ form.username.label_tag }}
+          {{ form.username }}
+          <div class="invalid-feedback">Por favor ingresa un nombre de usuario.</div>
+      </div>
+      <div class="mb-3">
+          {{ form.email.label_tag }}
+          {{ form.email }}
+          <div class="invalid-feedback">Por favor ingresa un correo válido.</div>
+      </div>
+      <div class="mb-3">
+          {{ form.password.label_tag }}
+          {{ form.password }}
+          <div class="invalid-feedback">La contraseña es obligatoria.</div>
+      </div>
+      <div class="mb-3">
+          {{ form.rol.label_tag }}
+          {{ form.rol }}
+          <div class="invalid-feedback">Por favor selecciona un rol.</div>
+      </div>
+
+      <button type="submit" class="btn-register">Registrar Usuario</button>
+    </form>
+
+    {% if form.errors %}
+    <div class="alert alert-danger mt-4">
+      <ul class="mb-0">
+        {% for field, errors in form.errors.items %}
+          {% for error in errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+
+</div>
+
+<!-- Modal (si hay mensajes se mostrará automáticamente) -->
+{% if messages %}
+<div class="modal fade" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      {% with messages.0 as message %}
+        <div class="modal-header 
+          {% if message.tags == 'success' %} bg-success 
+          {% elif message.tags == 'error' %} bg-danger 
+          {% else %} bg-primary {% endif %} text-white">
+          <h5 class="modal-title" id="feedbackModalLabel">
+            {% if message.tags == 'success' %}✅ Registro exitoso
+            {% elif message.tags == 'error' %}⚠️ Error
+            {% else %}ℹ️ Información
+            {% endif %}
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          {% for m in messages %}
+            <p>{{ m }}</p>
+          {% endfor %}
+        </div>
+      {% endwith %}
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_scripts %}
+<!-- Bootstrap JS (bundle incluye Popper y Modal) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var modalEl = document.getElementById('feedbackModal');
+    if (modalEl) {
+      var modal = new bootstrap.Modal(modalEl);
+      modal.show();
+    }
+  });
+</script>
+{% endblock %}

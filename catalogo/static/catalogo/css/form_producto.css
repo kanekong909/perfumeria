@@ -1,0 +1,183 @@
+/* Contenedor principal */
+.container {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 45px;
+    background: linear-gradient(145deg, #fdfbfb, #f5f7fa);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Título */
+h2 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 2rem;
+    color: #2c2c2c;
+    margin-bottom: 35px;
+    letter-spacing: -0.5px;
+}
+
+/* Grilla */
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px 25px;
+}
+
+/* Tarjetas de campos */
+form .field-card {
+    background: linear-gradient(145deg, #ffffff, #f3f3f7);
+    border: 1px solid #eee;
+    padding: 18px 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+form .field-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(108, 99, 255, 0.15);
+}
+
+/* Labels */
+form label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+/* Inputs */
+form input[type="text"],
+form input[type="number"],
+form input[type="file"],
+form textarea,
+form select {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #d9d9d9;
+    font-size: 0.95rem;
+    background: #fafafa;
+    transition: all 0.25s ease;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    border-color: #6c63ff;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(108, 99, 255, 0.25);
+    outline: none;
+}
+
+/* Radios */
+.form-check-inline {
+    margin-right: 1rem;
+    padding: 5px 10px;
+    background: #f8f9ff;
+    border-radius: 8px;
+}
+
+/* Galería */
+h4 {
+    grid-column: 1 / -1;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    margin-top: 20px;
+    padding: 0 10px;
+}
+
+.gallery-container {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.gallery-card {
+    background: linear-gradient(145deg, #ffffff, #f5f7fa);
+    border: 1px solid #eee;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.gallery-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.gallery-thumb {
+    width: 100%;
+    max-height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Botón principal */
+button.btn-primary {
+    background: linear-gradient(135deg, #6c63ff, #7c6bff);
+    border: none;
+    padding: 13px 28px;
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button.btn-primary:hover {
+    background: linear-gradient(135deg, #574fd6, #6c63ff);
+    box-shadow: 0 6px 18px rgba(108, 99, 255, 0.35);
+}
+
+/* Botón secundario */
+a.btn-secondary {
+    display: inline-block;
+    text-align: center;
+    padding: 13px 28px;
+    border-radius: 12px;
+    background-color: #f4f4f6;
+    color: #444;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a.btn-secondary:hover {
+    background-color: #e6e6eb;
+}
+
+/* Contenedor botones */
+form > div[style] {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+    gap: 15px;
+}
+
+/* Volver */
+a.volver-dashboard {
+    display: inline-block;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #6c63ff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+a.volver-dashboard:hover {
+    text-decoration: underline;
+}

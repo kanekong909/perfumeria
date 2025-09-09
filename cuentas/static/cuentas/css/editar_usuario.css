@@ -1,0 +1,47 @@
+#titulo-usuario {
+    font-weight: 400;
+    font-family: var(--poppins);
+}
+h2 {
+    font-size: 17px;
+}
+
+img {
+    width: 35px;
+    height: 35px;
+    margin-right: 10px;
+}
+.btn-volver-dashboard {
+    background-color: #363738;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    display: flex;
+    height: 45px;
+    align-items: center;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    font-size: 14px
+}
+.btn-volver-dashboard:hover {
+    background-color: #605e5e;
+    color: white;
+    text-decoration: none;
+}
+
+.btn-guardar {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 5px;
+    color: rgb(203, 201, 201);
+    border: 1px solid #212020;
+    text-decoration: none;
+    border-radius: 5px;
+    max-width: 220px;
+    border-radius: 15px;
+    transition: background 0.3s ease;
+    background-color: #212020;
+    font-family: var(--poppins)
+}

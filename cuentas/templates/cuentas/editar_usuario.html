@@ -1,0 +1,48 @@
+{% extends "cuentas/base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" type="text/css" href="{% static 'cuentas/css/base.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'cuentas/css/editar_usuario.css' %}">
+{% endblock %}
+
+{% block title %}Editar Usuario{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 >
+      <img src="{% static 'base/icons/edit.png' %}" alt="Editar Usuario" >
+      Editar Usuario: <strong>{{ usuario.username }}</strong>
+    </h2>
+    <a href="{% url 'listar_usuarios' %}" class="btn-volver-dashboard">
+      <img src="{% static 'base/icons/arrow-white.png' %}" alt="Volver" style="width: 20px; height: 20px;">
+      Volver
+    </a>
+  </div>
+
+  <div class="card shadow-lg rounded-4 p-4">
+    <form method="POST" class="needs-validation" novalidate>
+      {% csrf_token %}
+      
+      <div class="mb-3">
+        {{ form.username.label_tag }}
+        {{ form.username }}
+      </div>
+      <div class="mb-3">
+        {{ form.email.label_tag }}
+        {{ form.email }}
+      </div>
+      <div class="mb-3">
+        {{ form.rol.label_tag }}
+        {{ form.rol }}
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <a style="font-family: var(--poppins);" href="{% url 'listar_usuarios' %}" class="app-btn">Cancelar</a>
+        <button type="submit" class="btn-guardar">Guardar Cambios</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

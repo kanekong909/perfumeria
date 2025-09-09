@@ -1,0 +1,58 @@
+img {
+    width: 35px;
+    height: 35px;
+    margin-right: 10px;
+}
+#titulo-agregar {
+    font-size: 21px;
+}
+
+tbody td {
+    cursor: pointer;
+}
+
+/* Boton añadir usuario */
+.btn-add-usuario {
+    background-color: #202120;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    display: flex;
+    height: 45px;
+    align-items: center;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    font-size: 14px
+}
+.btn-volver-dashboard {
+    background-color: #606366;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    display: flex;
+    height: 45px;
+    align-items: center;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    font-size: 14px
+}
+.btn-volver-dashboard:hover {
+    background-color: #333333;
+    color: white;
+    text-decoration: none;
+}
+.btn-add-usuario:hover {
+    background-color: #333333;
+    color: white;
+    text-decoration: none;
+}
+.btn-add-usuario img {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+}
+

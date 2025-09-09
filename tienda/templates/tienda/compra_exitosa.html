@@ -1,0 +1,12 @@
+{% extends "tienda/base.html" %}
+{% block title %}Compra Exitosa{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2 class="text-gold">✅ ¡Compra realizada con éxito!</h2>
+    <p>Gracias {{ nombre }}. Tu pedido será enviado a:</p>
+    <p class="fw-bold">{{ direccion }}</p>
+    <p>Método de pago seleccionado: {{ metodo_pago|capfirst }}</p>
+    <a href="{% url 'tienda_index' %}" class="btn btn-warning mt-3">Volver a la tienda</a>
+</div>
+{% endblock %}

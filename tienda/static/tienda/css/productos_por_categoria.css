@@ -1,0 +1,203 @@
+body {
+    margin-top: 5px;
+}
+
+.atras-inicio {
+    margin: 15px;
+    padding: 5px 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(26, 26, 26);
+    border-radius: 8px;
+    max-width: 90px;
+    text-decoration: none;
+    color: rgb(228, 225, 225);
+}
+.atras-inicio:hover {
+    transform: scale(.98);
+}
+.atras-inicio img {
+    width: 30px;
+}
+.atras-inicio img:hover {
+    transition: 0.3s ease-in-out;
+    transform: translateX(-10px);
+}
+
+.padding-general {
+    padding: 0 10px;
+}
+
+/* Fuentes */
+.consolas {
+    font-family: Consolas, monospace;
+}
+.poppins {
+    font-family: var(--poppins);
+}
+
+/* h2 */
+.title-gradient {
+    display: inline-block;
+    color: #fff;
+    padding: 8px 15px;
+}
+/* degradados personalizados */
+.title-gradient.floral {
+    background: linear-gradient(to right, #f4c2c2 0%, transparent 100%);
+    color: #111;
+}
+.title-gradient.frutal {
+    background: linear-gradient(to right, #e94b4b 0%, transparent 100%);
+}
+.title-gradient.citrica {
+    background: linear-gradient(to right, #a1e887 0%, transparent 100%);
+    color: #111;
+}
+.title-gradient.oriental {
+    background: linear-gradient(to right, #f5d451 0%, transparent 100%);
+    color: #111;
+}
+.title-gradient.amaderada {
+    background: linear-gradient(to right, #8b5a2b 0%, transparent 100%);
+}
+.title-gradient.acuatica {
+    background: linear-gradient(to right, #20d6d0 0%, transparent 100%);
+}
+.title-gradient.aromatica {
+    background: linear-gradient(to right, #40b55b 0%, transparent 100%);
+}
+.title-gradient.chipre {
+    background: linear-gradient(to right, #0F4645 0%, transparent 100%);
+}
+.title-gradient.gourmand {
+    background: linear-gradient(to right, #AA1CAC 0%, transparent 100%);
+}
+.title-gradient.cuero {
+    background: linear-gradient(to right, #5c4033 0%, transparent 100%);
+}
+
+/* fallback para cualquier otra categoría */
+.title-gradient {
+    background: linear-gradient(to right, #6c757d 0%, transparent 100%);
+}
+
+/* Tarjetas de productos */
+.product-card {
+    border: 1px solid rgba(151, 151, 151, 0.8);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Imagen */
+.product-card img {
+    height: 220px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    transition: transform 0.4s ease;
+}
+.product-card:hover img {
+    transform: scale(1.08);
+}
+
+/* Cuerpo de la tarjeta */
+.product-card .card-body {
+    padding: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+/* Nombre del producto */
+.product-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-family: var(--poppins);
+}
+
+/* Precio */
+.product-card .card-text {
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+/* Botón agregar */
+.product-card .btn-outline-gold {
+    border-radius: 25px;
+    padding: 8px 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.product-card .btn-outline-gold:hover {
+    background: #ffd700;
+    color: #111;
+    transform: scale(1.05);
+}
+
+/* Botón agotado */
+.product-card .btn-secondary {
+    border-radius: 25px;
+    padding: 8px 14px;
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+
+/* ====== Cards de producto ====== */
+.product-card {
+    background: #111; /* fondo elegante oscuro */
+    border: 1px solid rgba(212, 175, 55, 0.25); /* borde dorado tenue */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card img {
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ====== Texto dentro de la card ====== */
+.product-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f1f1f1; /* texto claro */
+    text-align: start;
+}
+.product-card .card-text {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    text-align: start;
+}
+
+/* ====== Botones ====== */
+.btn-outline-gold {
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-gold:hover {
+    background: #d4af37;
+    color: #111;
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.5);
+}
+.btn-secondary {
+    border-radius: 6px;
+    opacity: 0.8;
+}

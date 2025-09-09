@@ -1,0 +1,46 @@
+{% extends "cuentas/base.html" %}
+{% load static %}
+{% load dict_extras %}
+
+{% block title %}Categorías{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" type="text/css" href="{% static 'cuentas/css/listar_categorias.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'cuentas/css/listar_usuarios.css' %}">
+{% endblock %}
+
+{% block content %}
+<a href="{% url 'admin_dashboard' %}" class="btn-volver">
+    <img src="{% static 'base/icons/arrow-white.png' %}" alt="Volver">
+    Volver al Dashboard
+</a>
+<h3>Categorías</h3>
+<div class="row">
+
+    {% for cat in categorias %}
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm text-center p-2">
+                {% if cat.imagen %}
+                    <img src="{{ cat.imagen.url }}" class="card-img-top" alt="{{ cat.nombre }}">
+                {% else %}
+                    <img src="{% static 'base/images/no-image.png' %}" class="card-img-top" alt="Sin imagen">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ cat.nombre }}</h5>
+
+                    <!-- Formulario para subir la imagen -->
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="categoria_id" value="{{ cat.id }}">
+                        {% with form=forms_dict|dict_get:cat.id %}
+                            {{ form.imagen }}
+                        {% endwith %}
+                        <button type="submit" class="btn btn-gold btn-sm mt-2">Actualizar Imagen</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

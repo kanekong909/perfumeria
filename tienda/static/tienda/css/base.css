@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Libertinus+Serif+Display&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quintessential&display=swap');
+
+:root {
+    --poppins: 'Poppins', sans-serif;
+    --libertinus: 'Libertinus Serif Display', sans-serif;
+    --cormorant: 'Cormorant Garamond', sans-serif;
+}
+
+/* Fuentes */
+.libertinus {
+    font-family: var(--libertinus);
+}
+.poppins {
+    font-family: var(--poppins);
+}
+.cormorant {
+    font-family: var(--cormorant);
+}
+
+/* base.css */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Colores personalizados */
+:root {
+    --gold: #d4af37;
+    --black: #000000;
+    --white: #ffffff;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--black) !important;
+}
+
+.navbar .navbar-brand {
+    color: var(--gold) !important;
+}
+
+.navbar .nav-link {
+    color: var(--gold) !important;
+}
+
+.navbar .nav-link:hover {
+    color: var(--white) !important;
+}
+
+/* Offcanvas */
+.offcanvas {
+    background-color: var(--black);
+}
+
+.offcanvas .nav-link {
+    color: var(--white);
+}
+
+.offcanvas .nav-link:hover {
+    color: var(--gold);
+}
+
+/* Badges */
+.badge.bg-warning {
+    color: var(--black);
+}
+
+/* Mobile adjustments */
+@media (max-width: 576px) {
+    .navbar .d-none.d-sm-inline {
+        display: none !important;
+    }
+}
+
+/* CSS COMPARTIDO ENTRE (productos_por_categoria, productos_por_genero) */
+/* CSS CARDS */
+/* ====== Cards de producto ====== */
+.product-card {
+    background: #111; /* fondo elegante oscuro */
+    border: 1px solid rgba(212, 175, 55, 0.25); /* borde dorado tenue */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card img {
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ====== Texto dentro de la card ====== */
+.product-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f1f1f1; /* texto claro */
+}
+
+.product-card .card-text {
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+/* ====== Botones ====== */
+.btn-outline-gold {
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-gold:hover {
+    background: #d4af37;
+    color: #111;
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.5);
+}
+
+.btn-secondary {
+    border-radius: 6px;
+    opacity: 0.8;
+}
+
+
+

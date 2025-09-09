@@ -1,0 +1,100 @@
+{% extends "cuentas/base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'catalogo/css/form_producto.css' %}">
+{% endblock %}
+
+{% block title %}{{ accion }} Producto{% endblock %}
+
+{% block content %}
+<a class="volver-dashboard" href="{% url 'admin_dashboard' %}">← Volver al dashboard</a>
+<a class="app-btn" href="{% url 'lista_productos' %}">Ver Productos</a>
+
+<div class="container">
+  <h2>{{ accion }} Producto</h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {# Campos normales (excepto recargable, dermatologico y compania) #}
+    {% for field in form %}
+      {% if field.name != "recargable" and field.name != "dermatologico" and field.name != "compania" %}
+        <div class="form-box">
+          {{ field.label_tag }}  
+          {{ field }}
+          {% if field.help_text %}
+            <small class="form-text text-muted">{{ field.help_text }}</small>
+          {% endif %}
+          {% for error in field.errors %}
+            <div class="text-danger">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {# Campo Compañía con datalist #}
+    <div class="form-box">
+      <label for="id_compania" class="form-label">Compañía</label>
+      <input list="companias" name="compania" id="id_compania"
+             class="form-control"
+             value="{{ form.compania.value|default:'' }}">
+      <datalist id="companias">
+        {% for c in companias %}
+          <option value="{{ c }}">
+        {% endfor %}
+      </datalist>
+      {% for error in form.compania.errors %}
+        <div class="text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    {# Campo Recargable como radios inline #}
+    <div class="form-box">
+      <label class="form-label fw-bold">Recargable:</label><br>
+      {% for choice in form.recargable %}
+        <div class="form-check form-check-inline">
+          {{ choice.tag }}
+          <label class="form-check-label">{{ choice.choice_label }}</label>
+        </div>
+      {% endfor %}
+      {% for error in form.recargable.errors %}
+        <div class="text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    {# Campo Dermatológico como radios inline #}
+    <div class="form-box">
+      <label class="form-label fw-bold">Dermatológico:</label><br>
+      {% for choice in form.dermatologico %}
+        <div class="form-check form-check-inline">
+          {{ choice.tag }}
+          <label class="form-check-label">{{ choice.choice_label }}</label>
+        </div>
+      {% endfor %}
+      {% for error in form.dermatologico.errors %}
+        <div class="text-danger">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <h4>Galería de imágenes</h4>
+    <div class="gallery-container">
+      {{ formset.management_form }}
+      {% for subform in formset %}
+        <div class="gallery-card">
+          {% if subform.instance.pk %}
+            <img src="{{ subform.instance.imagen.url }}" class="gallery-thumb" alt="Imagen del producto">
+          {% endif %}
+          {{ subform.as_p }}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div style="display:flex; gap:15px;">
+        <button type="submit" class="btn btn-primary">{{ accion }}</button>
+        <a href="{% url 'lista_productos' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}
